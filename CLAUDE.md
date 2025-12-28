@@ -208,3 +208,42 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+# Todo App Guide
+
+## Commands
+- Install dependencies: `uv sync`
+- Run App: `uv run src/main.py`
+- Run Tests: `pytest` (if applicable)
+
+## Coding Style
+- Follow PEP 8
+- Use Type Hints
+- Modular architecture in /src
+
+
+## 🛠 Project Workflow (Spec-Kit Plus)
+Claude MUST follow the Spec-Driven Development (SDD) cycle:
+1. **Constitution Check:** Always refer to `.specify/memory/constitution.md`.
+2. **Specification:** Requirements reside in `specs/todo-spec.md`.
+3. **Planning:** Update `plan.md` before any implementation.
+4. **Execution:** Track progress in `task.md` using the checklist format.
+
+
+## 📋 Architectural Decisions (ADR)
+If a significant architectural change is proposed (e.g., switching from In-Memory to Persistence), Claude MUST suggest an ADR:
+- Suggest: `"📋 Architectural decision detected: [description]. Document? Run /sp.adr [title]"`
+- Never auto-create ADRs without user consent.
+
+## 🐍 Coding Standards
+- **Python Version:** Strictly 3.13+.
+- **Modularity:** Keep `models.py`, `manager.py`, and `main.py` decoupled.
+- **Type Hints:** Mandatory for all function signatures and class definitions.
+- **Style:** Strictly follow PEP 8 standards.
+- **Secrets:** Never hardcode any sensitive data; use `.env` if necessary.
+
+## 📂 Key File References
+- **Constitution:** `.specify/memory/constitution.md`
+- **Specs:** `specs/todo-spec.md`
+- **Implementation:** `src/` directory
+- **History:** `history/prompts/` 
