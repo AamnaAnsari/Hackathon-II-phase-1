@@ -1,51 +1,39 @@
-# In-Memory Todo CLI App 🚀
+# 🚀 In-Memory Todo CLI Application
 
-A professional, modular, and **Agentic-driven** Python application designed to manage tasks through a high-performance Command Line Interface (CLI). This project demonstrates the power of **Spec-Driven Development** using the Agentic Dev Stack.
-
----
-
-## 🏗 Project Overview
-
-This application was built as part of an exploration into **Agentic AI workflows**. It utilizes a decoupled architecture where data models, business logic, and the user interface are separated into distinct modules. 
-
-Key performance is achieved using **In-Memory storage**, ensuring zero-latency operations for a seamless terminal experience.
+A professional, lightweight, and efficient **Command Line Interface (CLI)** application built with Python. This project demonstrates the core principles of **Object-Oriented Programming (OOP)**, **CRUD operations**, and **clean code architecture**.
 
 ---
 
-## 🛠 Key Features
+## 🌟 Key Features
 
-* **⚡ Rapid Task Creation**: Add tasks with titles and detailed descriptions instantly.
-* **📋 Comprehensive List View**: Monitor all tasks with clear status indicators `[DONE]` and `[PENDING]`.
-* **✏️ Precise Updates**: Edit specific task details using unique auto-incremented IDs.
-* **✅ Status Toggling**: Easily switch task completion states with a single command.
-* **🗑 Secure Deletion**: Remove tasks from memory by targeting specific IDs.
-* **🧠 Error Resilient**: Built-in exception handling for invalid user inputs and non-existent IDs.
+This application provides a comprehensive suite of task management tools:
 
----
-
-## 💻 Tech Stack
-
-| Technology | Purpose |
-| :--- | :--- |
-| **Python 3.13+** | Core programming language utilizing advanced type hinting. |
-| **uv** | High-performance Python package and environment management. |
-| **Dataclasses** | Modern Python data modeling for the `TodoTask` entity. |
-| **Modular Architecture** | Clean separation of concerns (Models, Service, UI). |
+* **✨ Full CRUD Functionality:**
+    * **Create:** Quickly add tasks with a title and detailed description.
+    * **Read:** Display all tasks in a clean, organized list format.
+    * **Update:** Modify existing tasks without affecting their unique IDs.
+    * **Delete:** Permanently remove completed or redundant tasks.
+* **✅ Advanced Task Tracking:**
+    * **Toggle Status:** Quickly switch between 'Pending' and 'Done'.
+    * **Explicit Marking:** Dedicated methods to specifically set tasks as 'Completed' or 'Incomplete'.
+* **🆔 Automatic ID Management:** Every task is assigned a unique, auto-incrementing ID for precise targeting.
+* **🛡️ Robust Error Handling:** Built-in validation to handle invalid inputs and non-existent task IDs gracefully.
 
 ---
+## 🖥️ Usage Guide
+Upon launching the app, you will be greeted with an interactive menu. Use the numbers 1-8 to navigate:
 
-## 📂 Project Structure
+| Option | Action | Description |
+| :--- | :--- | :--- |
+| **1** | **Add Task** | Enter title and description to create a new task. |
+| **2** | **View Tasks** | List all tasks with their current status and IDs. |
+| **3** | **Update** | Edit the title or description of an existing task. |
+| **4** | **Delete** | Remove a task from the system using its ID. |
+| **5** | **Toggle Status** | Flip a task status from Pending to Done (or vice versa). |
+| **6** | **Mark Done** | Explicitly set a task status to Completed. |
+| **7** | **Mark Pending** | Explicitly set a task status to Incomplete. |
+| **8** | **Exit** | Safely terminate the application. |
 
-```text
-todo-app/
-├── specs/               # Technical specifications
-├── .specify/            # Agentic memory and constitution
-├── src/                 # Source code
-│   ├── __init__.py      # Package initialization
-│   ├── models.py        # Data entities
-│   ├── manager.py       # Business logic (CRUD)
-│   └── main.py          # CLI entry point
-├── README.md            # Documentation
-├── plan.md              # Implementation roadmap
-├── task.md              # Task tracking
-└── pyproject.toml       # Dependency configuration
+
+## Hackathon II Phase 1 completed by Aamna Ansari. 
+# I hope you like my efforts :)
