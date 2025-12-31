@@ -10,8 +10,10 @@ def display_menu():
     print("2. 📋 View All Tasks")
     print("3. ✏️  Update Task")
     print("4. ❌ Delete Task")
-    print("5. ✅ Toggle Complete/Incomplete")
-    print("6. 🚪 Exit")
+    print("5. 🔄 Toggle Status (Flip)")
+    print("6. ✅ Mark as Complete")      # Naya Option
+    print("7. ⏳ Mark as Incomplete")    # Naya Option
+    print("8. 🚪 Exit")
     print("="*30)
 
 def main():
@@ -19,7 +21,7 @@ def main():
     
     while True:
         display_menu()
-        choice = input("\nSelect an option (1-6): ").strip()
+        choice = input("\nSelect an option (1-8): ").strip()
 
         try:
             if choice == "1":
@@ -38,41 +40,48 @@ def main():
                         status = "[DONE]" if t.is_completed else "[PENDING]"
                         print(f"ID: {t.id} | {status} | {t.title}: {t.description}")
 
+            # ... (Choice 3 and 4 same rahengi)
             elif choice == "3":
                 task_id = int(input("Enter Task ID to update: "))
                 new_title = input("Enter new title (leave blank to keep current): ")
                 new_desc = input("Enter new description (leave blank to keep current): ")
-                
-                success = manager.update_task(
-                    task_id, 
-                    title=new_title if new_title else None, 
-                    description=new_desc if new_desc else None
-                )
-                if success:
-                    print("✔️ Task updated successfully!")
-                else:
-                    print("❌ Error: Task ID not found.")
+                success = manager.update_task(task_id, title=new_title if new_title else None, description=new_desc if new_desc else None)
+                if success: print("✔️ Task updated!")
+                else: print("❌ Error: Task ID not found.")
 
             elif choice == "4":
                 task_id = int(input("Enter Task ID to delete: "))
-                if manager.delete_task(task_id):
-                    print("✔️ Task deleted successfully!")
-                else:
-                    print("❌ Error: Task ID not found.")
+                if manager.delete_task(task_id): print("✔️ Task deleted!")
+                else: print("❌ Error: Task ID not found.")
 
             elif choice == "5":
                 task_id = int(input("Enter Task ID to toggle status: "))
                 if manager.toggle_task_status(task_id):
-                    print("✔️ Task status updated!")
+                    print("✔️ Task status flipped!")
                 else:
                     print("❌ Error: Task ID not found.")
 
+            # --- NAYE METHODS YAHAN ADD HUYE HAIN ---
             elif choice == "6":
+                task_id = int(input("Enter Task ID to mark COMPLETE: "))
+                if manager.mark_as_completed(task_id):
+                    print("✔️ Task marked as Completed! Well done.")
+                else:
+                    print("❌ Error: Task ID not found.")
+
+            elif choice == "7":
+                task_id = int(input("Enter Task ID to mark INCOMPLETE: "))
+                if manager.mark_as_incomplete(task_id):
+                    print("✔️ Task marked as Incomplete/Pending.")
+                else:
+                    print("❌ Error: Task ID not found.")
+
+            elif choice == "8":
                 print("👋 Thank you for using Todo CLI. Goodbye!")
                 break
 
             else:
-                print("⚠️ Invalid choice. Please select between 1-6.")
+                print("⚠️ Invalid choice. Please select between 1-8.")
 
         except ValueError:
             print("❌ Error: Please enter a valid number for IDs.")

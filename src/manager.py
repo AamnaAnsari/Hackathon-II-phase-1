@@ -6,10 +6,9 @@ class TodoManager:
     
     def __init__(self) -> None:
         self.tasks: List[TodoTask] = []
-        self._next_id: int = 1  # Automatic ID generation ke liye
+        self._next_id: int = 1
 
     def add_task(self, title: str, description: str) -> TodoTask:
-        """Naya task add karne ka method."""
         new_task = TodoTask(
             id=self._next_id,
             title=title,
@@ -20,18 +19,15 @@ class TodoManager:
         return new_task
 
     def get_all_tasks(self) -> List[TodoTask]:
-        """Tamam tasks ki list return karta hai."""
         return self.tasks
 
     def get_task_by_id(self, task_id: int) -> Optional[TodoTask]:
-        """ID ki madad se specific task dhoondta hai."""
         for task in self.tasks:
             if task.id == task_id:
                 return task
         return None
 
     def update_task(self, task_id: int, title: Optional[str] = None, description: Optional[str] = None) -> bool:
-        """Task ki details update karta hai."""
         task = self.get_task_by_id(task_id)
         if task:
             if title is not None:
@@ -42,7 +38,6 @@ class TodoManager:
         return False
 
     def delete_task(self, task_id: int) -> bool:
-        """Task ko list se remove karta hai."""
         task = self.get_task_by_id(task_id)
         if task:
             self.tasks.remove(task)
@@ -50,9 +45,25 @@ class TodoManager:
         return False
 
     def toggle_task_status(self, task_id: int) -> bool:
-        """Task ko complete ya incomplete mark karta hai."""
         task = self.get_task_by_id(task_id)
         if task:
             task.is_completed = not task.is_completed
+            return True
+        return False
+
+    # --- Fixed Indentation Yahan Hai ---
+    def mark_as_completed(self, task_id: int) -> bool:
+        """Task ko specifically complete mark karne ke liye."""
+        task = self.get_task_by_id(task_id)
+        if task:
+            task.is_completed = True
+            return True
+        return False
+
+    def mark_as_incomplete(self, task_id: int) -> bool:
+        """Task ko specifically incomplete mark karne ke liye."""
+        task = self.get_task_by_id(task_id)
+        if task:
+            task.is_completed = False
             return True
         return False
